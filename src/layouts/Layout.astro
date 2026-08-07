@@ -1,0 +1,112 @@
+---
+interface Props {
+  title?: string;
+}
+
+const { title = "Bron Molecular Lab" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>{title}</title>
+
+<meta
+name="description"
+content="Bron Molecular Lab | Molecular Diagnostics, Contract Research & Academic Partnerships"
+/>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+--navy:#081C35;
+
+--navy-light:#112B4A;
+
+--cyan:#08C5F5;
+
+--white:#ffffff;
+
+--grey:#F4F7FA;
+
+--text:#425466;
+
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:Inter,sans-serif;
+
+background:var(--grey);
+
+color:var(--text);
+
+}
+
+h1,h2,h3,h4{
+
+font-family:"Playfair Display",serif;
+
+color:var(--navy);
+
+}
+
+.container{
+
+width:min(1300px,90%);
+
+margin:auto;
+
+}
+
+section{
+
+padding:110px 0;
+
+}
+
+a{
+
+text-decoration:none;
+
+}
+
+button{
+
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<slot />
+
+</body>
+
+</html>

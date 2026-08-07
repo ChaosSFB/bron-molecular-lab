@@ -1,0 +1,280 @@
+---
+
+const links = [
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/services" },
+  { name: "Research", href: "/research" },
+  { name: "Publications", href: "/publications" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" }
+];
+
+const current = Astro.url.pathname;
+
+---
+
+<header>
+
+<nav class="container">
+
+<a href="/" class="logo">
+
+<div class="icon">
+
+<div class="circle"></div>
+
+<div class="circle small"></div>
+
+<div class="circle tiny"></div>
+
+<span></span>
+
+<span></span>
+
+</div>
+
+<div>
+
+<h2>Bron</h2>
+
+<p>Molecular Lab</p>
+
+</div>
+
+</a>
+
+<ul>
+
+{links.map(link => (
+
+<li>
+
+<a
+href={link.href}
+class={current === link.href ? "active" : ""}>
+
+{link.name}
+
+</a>
+
+</li>
+
+))}
+
+</ul>
+
+<a href="/contact" class="button">
+
+Get in Touch
+
+</a>
+
+</nav>
+
+</header>
+
+<style>
+
+header{
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+z-index:999;
+
+backdrop-filter:blur(18px);
+
+background:rgba(8,28,53,.92);
+
+border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+nav{
+
+height:90px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+}
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:14px;
+
+color:white;
+
+}
+
+.logo h2{
+
+font-family:Inter,sans-serif;
+
+font-size:26px;
+
+font-weight:800;
+
+color:white;
+
+}
+
+.logo p{
+
+font-size:14px;
+
+opacity:.8;
+
+color:white;
+
+}
+
+.icon{
+
+position:relative;
+
+width:46px;
+
+height:46px;
+
+}
+
+.circle{
+
+width:10px;
+
+height:10px;
+
+border-radius:50%;
+
+background:#08C5F5;
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+}
+
+.small{
+
+top:18px;
+
+left:28px;
+
+}
+
+.tiny{
+
+bottom:0;
+
+left:6px;
+
+}
+
+.icon span{
+
+position:absolute;
+
+background:#08C5F5;
+
+height:2px;
+
+transform-origin:left;
+
+}
+
+.icon span:nth-child(4){
+
+width:30px;
+
+top:6px;
+
+left:8px;
+
+transform:rotate(25deg);
+
+}
+
+.icon span:nth-child(5){
+
+width:22px;
+
+top:24px;
+
+left:10px;
+
+transform:rotate(-55deg);
+
+}
+
+ul{
+
+display:flex;
+
+gap:36px;
+
+list-style:none;
+
+}
+
+ul a{
+
+color:white;
+
+font-weight:600;
+
+opacity:.8;
+
+transition:.25s;
+
+}
+
+ul a:hover,
+
+.active{
+
+opacity:1;
+
+color:#08C5F5;
+
+}
+
+.button{
+
+background:#08C5F5;
+
+padding:15px 24px;
+
+border-radius:10px;
+
+font-weight:700;
+
+color:white;
+
+transition:.25s;
+
+}
+
+.button:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 10px 30px rgba(8,197,245,.35);
+
+}
+
+</style>
